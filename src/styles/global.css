@@ -119,18 +119,29 @@ textarea {
 }
 
 .theme-toggle {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
-  width: 42px;
-  height: 42px;
+  min-width: max-content;
+  min-height: 42px;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--border);
-  border-radius: 50%;
+  gap: 9px;
+  padding: 8px 14px;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
   background: var(--surface);
   color: var(--text-main);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.theme-toggle-label {
+  display: inline-block;
 }
 
 .theme-toggle:hover {
