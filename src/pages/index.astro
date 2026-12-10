@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SECTIONS } from "../content/config";
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">مساحة تجمع محبّي الكتب</span>
+      <h1>كل كتاب يفتح باباً،<br /><span>وكل قارئ يضيف معنى.</span></h1>
+      <p class="hero-copy">
+        مجتمع قرّاء وكتب؛ مساحة مشتركة لمراجعة الكتب وتلخيص الأفكار وترشيح
+        القراءات، ولحوارات تبدأ من صفحة ولا تنتهي عندها.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#sections">اكتشف أقسام المدونة</a>
+        <a class="button button-secondary" href="#community">عن المجتمع</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="sections">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">مسارات القراءة</span>
+          <h2>تصفّح عالم أصدقاء القراءة</h2>
+          <p>اختر ما يثير فضولك، واترك للقراءة أن تقودك.</p>
+        </div>
+      </div>
+
+      <div class="section-grid">
+        {SECTIONS.map((section, index) => (
+          <a class="section-card" href={section.href}>
+            <span class="section-number">{String(index + 1).padStart(2, "0")}</span>
+            <h3>{section.title}</h3>
+            <p>{section.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container community" id="community">
+    <span class="eyebrow">نقرأ معاً</span>
+    <h2>القراءة أجمل حين تصبح حواراً.</h2>
+    <p>
+      هنا نلتقي حول الكتب، نتبادل وجهات النظر، ونمنح الأفكار فرصة لتكبر
+      بالنقاش. هذه المدونة بيت رقمي لمجتمع أصدقاء القراءة.
+    </p>
+  </section>
+</BaseLayout>
