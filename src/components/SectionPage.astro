@@ -1,0 +1,102 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  intro: string;
+}
+
+const { title, description, intro } = Astro.props;
+---
+
+<BaseLayout title={`${title} | أصدقاء القراءة`} description={description}>
+  <section class="section-hero">
+    <div class="container">
+      <a class="back-link" href="/">← العودة إلى الرئيسية</a>
+      <span class="eyebrow">من أقسام أصدقاء القراءة</span>
+      <h1>{title}</h1>
+      <p>{intro}</p>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">مساحة هذا القسم</span>
+          <h2>المحتوى القادم</h2>
+          <p>{description}</p>
+        </div>
+      </div>
+      <div class="empty-state">
+        <span class="empty-mark" aria-hidden="true">✦</span>
+        <h3>نهيّئ هذه المساحة للقرّاء</h3>
+        <p>
+          ستظهر هنا المشاركات المنشورة في هذا القسم، ويمكنك العودة لاحقاً
+          لاكتشاف ما يضيفه أعضاء المجتمع.
+        </p>
+        <a class="button button-secondary" href="/">استكشف الأقسام الأخرى</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section-hero {
+    padding-block: clamp(54px, 9vw, 96px);
+    background:
+      radial-gradient(ellipse at 82% 15%, rgb(182 156 255 / 12%), transparent 38%),
+      linear-gradient(145deg, var(--bg), var(--surface));
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 28px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .back-link:hover {
+    color: var(--primary);
+  }
+
+  .section-hero h1 {
+    margin: 12px 0;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.3;
+  }
+
+  .section-hero p {
+    max-width: 680px;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+  }
+
+  .empty-state {
+    display: grid;
+    justify-items: center;
+    padding: clamp(32px, 7vw, 64px) 24px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    text-align: center;
+  }
+
+  .empty-mark {
+    color: var(--primary);
+    font-size: 1.8rem;
+  }
+
+  .empty-state h3 {
+    margin: 12px 0 4px;
+    font-size: 1.2rem;
+  }
+
+  .empty-state p {
+    max-width: 520px;
+    margin: 0 0 22px;
+    color: var(--text-muted);
+  }
+</style>
