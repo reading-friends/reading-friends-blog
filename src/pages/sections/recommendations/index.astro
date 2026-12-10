@@ -1,9 +1,14 @@
 ---
+import { getCollection } from "astro:content";
 import SectionPage from "../../../components/SectionPage.astro";
+
+const posts = (await getCollection("posts", ({ data }) => !data.draft && data.section === "recommendations"))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
 <SectionPage
   title="اقتراحات القراءة"
   description="ترشيحات القراء لاكتشاف كتابك القادم."
   intro="ترشيحات يشاركها القراء بحب، لتقودنا إلى كتب جديدة وتجارب تستحق أن نعيشها."
+  posts={posts}
 />
