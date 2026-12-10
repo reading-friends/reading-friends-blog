@@ -1,6 +1,17 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { SECTIONS } from "../content/config";
+
+const sectionNames = {
+  reviews: "مراجعات الكتب",
+  summaries: "ملخصات مركزة",
+  recommendations: "اقتراحات القراءة",
+};
+
+const latestPosts = (await getCollection("posts", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
 ---
 
 <BaseLayout>
@@ -41,6 +52,33 @@ import { SECTIONS } from "../content/config";
     </div>
   </section>
 
+  <section class="section-block latest-block">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">من صفحات المدونة</span>
+          <h2>أحدث المشاركات</h2>
+          <p>آخر ما أضافه القراء إلى مكتبة أصدقاء القراءة.</p>
+        </div>
+      </div>
+
+      {latestPosts.length > 0 ? (
+        <div class="latest-grid">
+          {latestPosts.map((post) => (
+            <article class="latest-card">
+              <span class="eyebrow">{sectionNames[post.data.section]}</span>
+              <h3><a href={`/posts/${post.id}/`}>{post.data.title}</a></h3>
+              <p>{post.data.description}</p>
+              <a class="read-link" href={`/posts/${post.id}/`}>اقرأ المقال ←</a>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p class="latest-empty">ستظهر هنا أحدث المقالات فور نشر أول مشاركة.</p>
+      )}
+    </div>
+  </section>
+
   <section class="container community" id="community">
     <span class="eyebrow">نقرأ معاً</span>
     <h2>القراءة أجمل حين تصبح حواراً.</h2>
@@ -50,3 +88,49 @@ import { SECTIONS } from "../content/config";
     </p>
   </section>
 </BaseLayout>
+
+<style>
+  .latest-block {
+    padding-top: 0;
+  }
+
+  .latest-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .latest-card {
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .latest-card h3 {
+    margin: 12px 0 8px;
+    font-size: 1.15rem;
+  }
+
+  .latest-card h3 a:hover,
+  .read-link:hover {
+    color: var(--primary);
+  }
+
+  .latest-card p,
+  .latest-empty {
+    color: var(--text-muted);
+  }
+
+  .read-link {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 760px) {
+    .latest-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
