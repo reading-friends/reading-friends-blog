@@ -1,9 +1,14 @@
 ---
+import { getCollection } from "astro:content";
 import SectionPage from "../../../components/SectionPage.astro";
+
+const posts = (await getCollection("posts", ({ data }) => !data.draft && data.section === "summaries"))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
 <SectionPage
   title="ملخصات مركزة"
   description="أفكار الكتب ومحاورها الأساسية في قراءة موجزة."
   intro="نلتقط الأفكار والمحاور الأساسية، ونقدم للقارئ مدخلاً موجزاً يساعده على استكشاف الكتاب."
+  posts={posts}
 />
