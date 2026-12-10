@@ -1,13 +1,15 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 interface Props {
   title: string;
   description: string;
   intro: string;
+  posts: CollectionEntry<"posts">[];
 }
 
-const { title, description, intro } = Astro.props;
+const { title, description, intro, posts } = Astro.props;
 ---
 
 <BaseLayout title={`${title} | أصدقاء القراءة`} description={description}>
@@ -25,19 +27,35 @@ const { title, description, intro } = Astro.props;
       <div class="section-heading">
         <div>
           <span class="eyebrow">مساحة هذا القسم</span>
-          <h2>المحتوى القادم</h2>
+          <h2>أحدث المشاركات</h2>
           <p>{description}</p>
         </div>
       </div>
-      <div class="empty-state">
-        <span class="empty-mark" aria-hidden="true">✦</span>
-        <h3>نهيّئ هذه المساحة للقرّاء</h3>
-        <p>
-          ستظهر هنا المشاركات المنشورة في هذا القسم، ويمكنك العودة لاحقاً
-          لاكتشاف ما يضيفه أعضاء المجتمع.
-        </p>
-        <a class="button button-secondary" href="/">استكشف الأقسام الأخرى</a>
-      </div>
+
+      {posts.length > 0 ? (
+        <div class="posts-grid">
+          {posts.map((post) => (
+            <article class="post-card">
+              <div class="post-meta">
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {post.data.pubDate.toLocaleDateString("ar", { year: "numeric", month: "long", day: "numeric" })}
+                </time>
+                {post.data.author && <span>{post.data.author}</span>}
+              </div>
+              <h3><a href={`/posts/${post.id}/`}>{post.data.title}</a></h3>
+              <p>{post.data.description}</p>
+              <a class="read-link" href={`/posts/${post.id}/`}>اقرأ المقال ←</a>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">
+          <span class="empty-mark" aria-hidden="true">✦</span>
+          <h3>لا توجد منشورات بعد</h3>
+          <p>ستظهر هنا المشاركات المنشورة في هذا القسم فور إضافتها إلى المدونة.</p>
+          <a class="button button-secondary" href="/">استكشف الأقسام الأخرى</a>
+        </div>
+      )}
     </div>
   </section>
 </BaseLayout>
@@ -57,7 +75,8 @@ const { title, description, intro } = Astro.props;
     font-size: 0.9rem;
   }
 
-  .back-link:hover {
+  .back-link:hover,
+  .read-link:hover {
     color: var(--primary);
   }
 
@@ -72,6 +91,47 @@ const { title, description, intro } = Astro.props;
     margin: 0;
     color: var(--text-muted);
     font-size: 1.05rem;
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .post-card {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+
+  .post-card h3 {
+    margin: 14px 0 8px;
+    font-size: 1.2rem;
+  }
+
+  .post-card h3 a:hover {
+    color: var(--primary);
+  }
+
+  .post-card p {
+    margin: 0 0 18px;
+    color: var(--text-muted);
+  }
+
+  .read-link {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.9rem;
   }
 
   .empty-state {
@@ -98,5 +158,11 @@ const { title, description, intro } = Astro.props;
     max-width: 520px;
     margin: 0 0 22px;
     color: var(--text-muted);
+  }
+
+  @media (max-width: 650px) {
+    .posts-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
