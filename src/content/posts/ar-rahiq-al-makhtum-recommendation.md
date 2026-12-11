@@ -5,6 +5,7 @@ pubDate: 2026-12-11
 section: recommendations
 author: "أصدقاء القراءة"
 book: "الرحيق المختوم"
+bookAuthor: "صفي الرحمن المباركفوري"
 tags:
   - صفي الرحمن المباركفوري
   - السيرة النبوية
