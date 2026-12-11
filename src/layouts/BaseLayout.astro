@@ -10,6 +10,7 @@ const {
   title = "أصدقاء القراءة | مجتمع قرّاء وكتب",
   description = "مساحة مشتركة لمراجعة الكتب وتلخيص الأفكار وترشيح القراءات.",
 } = Astro.props;
+const basePath = import.meta.env.BASE_URL;
 ---
 
 <!doctype html>
@@ -19,7 +20,14 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101016" />
     <meta name="description" content={description} />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="أصدقاء القراءة" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <script is:inline>
@@ -37,16 +45,16 @@ const {
   <body>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="/" aria-label="أصدقاء القراءة - الصفحة الرئيسية">
+        <a class="brand" href={basePath} aria-label="أصدقاء القراءة - الصفحة الرئيسية">
           <span class="brand-name">أصدقاء القراءة</span>
           <span class="brand-tagline">مجتمع قرّاء وكتب</span>
         </a>
         <div class="header-actions">
           <nav class="main-nav" aria-label="التنقل الرئيسي">
-            <a href="/">الرئيسية</a>
-            <a href="/sections/reviews/">مراجعات الكتب</a>
-            <a href="/sections/summaries/">ملخصات مركزة</a>
-            <a href="/sections/recommendations/">اقتراحات القراءة</a>
+            <a href={basePath}>الرئيسية</a>
+            <a href={`${basePath}sections/reviews/`}>مراجعات الكتب</a>
+            <a href={`${basePath}sections/summaries/`}>ملخصات مركزة</a>
+            <a href={`${basePath}sections/recommendations/`}>اقتراحات القراءة</a>
           </nav>
           <button
             class="theme-toggle"
@@ -76,6 +84,7 @@ const {
       <div class="container footer-inner">
         <span>أصدقاء القراءة</span>
         <span>نقرأ، نتناقش، ونتشارك أثر الكتب.</span>
+        <span>© {new Date().getFullYear()} أصدقاء القراءة</span>
       </div>
     </footer>
     <script>
@@ -97,7 +106,6 @@ const {
         document.documentElement.dataset.theme = nextTheme;
         localStorage.setItem("reading-friends-theme", nextTheme);
         themeMeta?.setAttribute("content", nextTheme === "light" ? "#F7F5FC" : "#101016");
-
         updateThemeLabel();
       });
     </script>
