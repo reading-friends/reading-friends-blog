@@ -15,6 +15,9 @@
   --hero-start: #0C3534;
   --hero-end: #1E7A72;
   --hero-highlight: #D9A441;
+  --footer-bg: linear-gradient(135deg, #0C3534, #1E7A72);
+  --footer-text: #F4F0E6;
+  --footer-muted: #D5E4DE;
   --radius: 14px;
   font-family: "IBM Plex Sans Arabic", sans-serif;
   font-synthesis: none;
@@ -36,6 +39,9 @@
   --hero-start: #F4F0E6;
   --hero-end: #EAE5D8;
   --hero-highlight: #1E7A72;
+  --footer-bg: linear-gradient(135deg, #EAE5D8, #F4F0E6);
+  --footer-text: #0E3B3A;
+  --footer-muted: #4D6B69;
 }
 
 * {
@@ -363,37 +369,74 @@ textarea {
 }
 
 .section-card {
-  min-height: 210px;
-  padding: 25px;
+  position: relative;
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+  overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  transition: border-color 160ms ease, transform 160ms ease, background-color 180ms ease;
+  border-radius: calc(var(--radius) + 4px);
+  background: linear-gradient(145deg, var(--surface), var(--bg));
+  box-shadow: 0 8px 24px rgb(0 0 0 / 7%);
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 
-.section-card:hover {
-  transform: translateY(-4px);
+.section-card::after {
+  position: absolute;
+  inset-inline-end: -28px;
+  bottom: -48px;
+  width: 128px;
+  height: 128px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.section-card:hover,
+.section-card:focus-visible {
+  transform: translateY(-5px);
   border-color: var(--primary);
+  box-shadow: 0 14px 30px rgb(0 0 0 / 12%);
+  outline: none;
 }
 
 .section-number {
-  display: inline-block;
-  padding-inline-start: 9px;
-  border-inline-start: 3px solid var(--accent);
-  color: var(--primary);
-  font-size: 0.82rem;
+  display: inline-flex;
+  min-width: 42px;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 48%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--accent);
+  font-size: 0.78rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .section-card h3 {
-  margin: 24px 0 8px;
-  font-size: 1.2rem;
+  margin: 22px 0 8px;
+  color: var(--text-main);
+  font-size: 1.22rem;
+  transition: color 160ms ease;
+}
+
+.section-card:hover h3,
+.section-card:focus-visible h3 {
+  color: var(--primary);
 }
 
 .section-card p {
+  max-width: 34ch;
   margin: 0;
   color: var(--text-muted);
   font-size: 0.94rem;
+  line-height: 1.9;
 }
 
 .community {
@@ -418,8 +461,8 @@ textarea {
 .site-footer {
   padding-block: 26px;
   border-top: 1px solid var(--border);
-  background: linear-gradient(135deg, #0C3534, #1E7A72);
-  color: #F4F0E6;
+  background: var(--footer-bg);
+  color: var(--footer-text);
   font-size: 0.85rem;
 }
 
