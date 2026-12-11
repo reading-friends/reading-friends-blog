@@ -5,6 +5,7 @@ pubDate: 2026-12-11
 section: reviews
 author: "أصدقاء القراءة"
 book: "ثاني اثنين"
+bookAuthor: "أدهم شرقاوي"
 tags:
   - أدهم شرقاوي
   - السيرة النبوية
