@@ -36,21 +36,50 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
       </div>
 
       {posts.length > 0 ? (
-        <div class="posts-grid">
-          {posts.map((post) => (
-            <article class="post-card">
-              <div class="post-meta">
-                <time datetime={post.data.pubDate.toISOString()}>
-                  {post.data.pubDate.toLocaleDateString("ar", { year: "numeric", month: "long", day: "numeric" })}
-                </time>
-                {post.data.author && <span>{post.data.author}</span>}
-              </div>
-              <h3><a href={`${basePath}posts/${post.id}/`}>{post.data.title}</a></h3>
-              <p>{post.data.description}</p>
-              <a class="read-link" href={`${basePath}posts/${post.id}/`}>اقرأ المقال ←</a>
-            </article>
-          ))}
-        </div>
+        <>
+          <div class="post-search">
+            <label for="post-search-input">ابحث في مشاركات هذا القسم</label>
+            <input
+              id="post-search-input"
+              type="search"
+              placeholder="اكتب عنوان كتاب أو كلمة..."
+              autocomplete="off"
+              data-post-search
+              aria-describedby="post-search-count"
+            />
+            <p id="post-search-count" class="search-count" aria-live="polite">
+              يعرض جميع المشاركات ({posts.length})
+            </p>
+          </div>
+          <div class="posts-grid" data-posts-grid>
+            {posts.map((post) => (
+              <article
+                class="post-card"
+                data-post-card
+                data-search={[
+                  post.data.title,
+                  post.data.description,
+                  post.data.author ?? "",
+                  post.data.book ?? "",
+                  ...post.data.tags,
+                ].join(" ")}
+              >
+                <div class="post-meta">
+                  <time datetime={post.data.pubDate.toISOString()}>
+                    {post.data.pubDate.toLocaleDateString("ar", { year: "numeric", month: "long", day: "numeric" })}
+                  </time>
+                  {post.data.author && <span>{post.data.author}</span>}
+                </div>
+                <h3><a href={`${basePath}posts/${post.id}/`}>{post.data.title}</a></h3>
+                <p>{post.data.description}</p>
+                <a class="read-link" href={`${basePath}posts/${post.id}/`}>اقرأ المقال ←</a>
+              </article>
+            ))}
+          </div>
+          <p class="search-empty" data-search-empty hidden>
+            لا توجد مشاركات تطابق بحثك. جرّب كلمة أخرى.
+          </p>
+        </>
       ) : (
         <div class="empty-state">
           <span class="empty-mark" aria-hidden="true">✦</span>
@@ -62,6 +91,42 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const searchInput = document.querySelector<HTMLInputElement>("[data-post-search]");
+  const postCards = Array.from(document.querySelectorAll<HTMLElement>("[data-post-card]"));
+  const searchCount = document.querySelector<HTMLElement>("#post-search-count");
+  const searchEmpty = document.querySelector<HTMLElement>("[data-search-empty]");
+
+  const normalizeSearchText = (value: string) =>
+    value
+      .toLocaleLowerCase("ar")
+      .normalize("NFD")
+      .replace(/[\u064B-\u065F\u0670]/g, "")
+      .replace(/[أإآ]/g, "ا")
+      .replace(/ى/g, "ي")
+      .trim();
+
+  searchInput?.addEventListener("input", () => {
+    const query = normalizeSearchText(searchInput.value);
+    let visibleCount = 0;
+
+    for (const card of postCards) {
+      const searchableText = normalizeSearchText(card.dataset.search ?? "");
+      const matches = !query || searchableText.includes(query);
+      card.hidden = !matches;
+      if (matches) visibleCount += 1;
+    }
+
+    if (searchCount) {
+      searchCount.textContent = query
+        ? `نتائج البحث: ${visibleCount} من أصل ${postCards.length}`
+        : `يعرض جميع المشاركات (${postCards.length})`;
+    }
+
+    if (searchEmpty) searchEmpty.hidden = visibleCount > 0;
+  });
+</script>
 
 <style>
   .section-hero {
@@ -96,6 +161,47 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
     font-size: 1.05rem;
   }
 
+  .post-search {
+    max-width: 620px;
+    margin-bottom: 24px;
+  }
+
+  .post-search label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-main);
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .post-search input {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    outline: none;
+    background: var(--surface);
+    color: var(--text-main);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .post-search input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.8;
+  }
+
+  .post-search input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+  }
+
+  .search-count {
+    margin: 7px 0 0;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+
   .posts-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -107,6 +213,10 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--surface);
+  }
+
+  .post-card[hidden] {
+    display: none;
   }
 
   .post-meta {
@@ -135,6 +245,19 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
     color: var(--primary);
     font-weight: 600;
     font-size: 0.9rem;
+  }
+
+  .search-empty {
+    margin: 18px 0 0;
+    padding: 24px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .search-empty[hidden] {
+    display: none;
   }
 
   .empty-state {
