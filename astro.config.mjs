@@ -1,7 +1,7 @@
+
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://xrayman0127-bit.github.io",
-  base: "/reading-friends-blog",
+  site: "https://reading-friends.github.io",
   output: "static",
 });
