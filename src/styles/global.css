@@ -464,6 +464,27 @@ textarea {
   color: var(--text-muted);
 }
 
+:root[data-theme="light"] .community {
+  border-color: #D9D3C3;
+  background: linear-gradient(135deg, #FFFCF5 0%, #EAE5D8 100%);
+  color: #0E3B3A;
+  box-shadow: 0 10px 28px rgb(14 59 58 / 8%);
+}
+
+:root[data-theme="light"] .community h2 {
+  color: #0E3B3A;
+}
+
+:root[data-theme="light"] .community p {
+  color: #4D6B69;
+}
+
+:root[data-theme="light"] .community .community-submit {
+  border-color: #1E7A72;
+  background: #1E7A72;
+  color: #F4F0E6;
+}
+
 .site-footer {
   padding-block: 26px;
   border-top: 1px solid var(--border);
