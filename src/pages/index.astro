@@ -43,7 +43,7 @@ const latestPosts = (await getCollection("posts", ({ data }) => !data.draft))
 
       <div class="section-grid">
         {SECTIONS.map((section, index) => (
-          <a class="section-card" href={`${basePath}${section.href.replace(/^\\/+/, "")}`}>
+          <a class="section-card" href={`${basePath}${section.href.slice(1)}`}>
             <span class="section-number">{String(index + 1).padStart(2, "0")}</span>
             <h3>{section.title}</h3>
             <p>{section.description}</p>
