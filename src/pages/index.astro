@@ -86,10 +86,20 @@ const latestPosts = (await getCollection("posts", ({ data }) => !data.draft))
       وترشيحات جديدة. نؤمن بأن اختلاف الانطباعات يثري القراءة، وأن النقاش
       الهادئ يمنح الكتاب حياة أخرى بعد الصفحة الأخيرة. وتلتقي مجموعة أصدقاء القراءة أيام الجمعة لتبادل الانطباعات وفتح نقاشات حول الكتب.
     </p>
+    <a
+      class="button button-primary community-submit"
+      href="https://forms.gle/AStby772JWVMouRw6"
+      target="_blank"
+      rel="noopener noreferrer"
+    >شارك مراجعتك</a>
   </section>
 </BaseLayout>
 
 <style>
+  .community-submit {
+    margin-top: 24px;
+  }
+
   .latest-block {
     padding-top: 0;
   }
