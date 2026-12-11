@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const contacts = [
+  { name: "أسامة", number: "+235 61 09 62 14", link: "https://wa.me/23561096214" },
+  { name: "مصعب", number: "+235 87 64 24 75", link: "https://wa.me/23587642475" },
+];
+---
+<BaseLayout title="اتصل بنا | أصدقاء القراءة" description="تواصل مع مديري مدونة أصدقاء القراءة للاستفسارات وطلبات الخصوصية والتعديل والحذف.">
+  <article class="policy-page container">
+    <span class="eyebrow">يسعدنا تواصلك</span>
+    <h1>اتصل بنا</h1>
+    <p class="policy-intro">نرحب بأسئلتك وملاحظاتك واقتراحاتك، سواء تعلقت بالمدونة أو بالمشاركات أو بطلبات الخصوصية وحقوق النشر.</p>
+    <h2>مديرا المدونة</h2>
+    <div class="contact-grid">
+      {contacts.map((contact) => (
+        <section class="contact-card">
+          <h3>{contact.name}</h3>
+          <p dir="ltr">{contact.number}</p>
+          <a class="button button-primary" href={contact.link} target="_blank" rel="noopener noreferrer">تواصل عبر واتساب</a>
+        </section>
+      ))}
+    </div>
+    <h2>ما الذي يمكنك التواصل بشأنه؟</h2>
+    <ul>
+      <li>الاستفسارات والاقتراحات العامة.</li>
+      <li>إرسال طلب لتعديل مشاركة أو تصحيحها أو تغيير اسم الظهور أو حذفها.</li>
+      <li>الإبلاغ عن محتوى يعتقد أنه ينتهك حقوق النشر أو الخصوصية.</li>
+      <li>الاستفسار عن المشاركة في مجتمع أصدقاء القراءة.</li>
+    </ul>
+    <p>عند طلب تعديل أو حذف مشاركة، أرسل رابطها واسم الظهور المستخدم فيها، وأي معلومات معقولة تساعدنا على التحقق من أنك صاحبها. قد نطلب تفاصيل إضافية إذا لم تكفِ المعلومات المتاحة للتحقق.</p>
+    <p class="policy-note">يرجى عدم إرسال كلمات المرور أو بيانات مالية أو معلومات شخصية حساسة عبر قنوات التواصل.</p>
+  </article>
+</BaseLayout>
