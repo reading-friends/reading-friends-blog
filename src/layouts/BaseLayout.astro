@@ -49,17 +49,34 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
   <body>
     <header class="site-header">
       <div class="container header-inner">
+        <div class="header-menu">
+          <button
+            class="menu-toggle"
+            type="button"
+            data-menu-toggle
+            aria-expanded="false"
+            aria-controls="site-navigation"
+            aria-label="فتح قائمة الأقسام"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span>الأقسام</span>
+          </button>
+          <nav class="main-nav" id="site-navigation" data-site-navigation aria-label="أقسام المدونة" inert>
+            <a href={basePath}>الرئيسية</a>
+            <a href={`${basePath}sections/reviews/`}>مراجعة الكتب</a>
+            <a href={`${basePath}sections/summaries/`}>الملخصات</a>
+            <a href={`${basePath}sections/recommendations/`}>اقتراحات القراءة</a>
+          </nav>
+        </div>
+
         <a class="brand" href={basePath} aria-label="أصدقاء القراءة - الصفحة الرئيسية">
           <span class="brand-name">أصدقاء القراءة</span>
           <span class="brand-tagline">مجتمع قرّاء وكتب</span>
         </a>
+
         <div class="header-actions">
-          <nav class="main-nav" aria-label="التنقل الرئيسي">
-            <a href={basePath}>الرئيسية</a>
-            <a href={`${basePath}sections/reviews/`}>مراجعات الكتب</a>
-            <a href={`${basePath}sections/summaries/`}>ملخصات مركزة</a>
-            <a href={`${basePath}sections/recommendations/`}>اقتراحات القراءة</a>
-          </nav>
           <button
             class="theme-toggle"
             type="button"
@@ -111,6 +128,38 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
         localStorage.setItem("reading-friends-theme", nextTheme);
         themeMeta?.setAttribute("content", nextTheme === "light" ? "#F4F0E6" : "#0C3534");
         updateThemeLabel();
+      });
+
+      const menuToggle = document.querySelector("[data-menu-toggle]");
+      const siteNavigation = document.querySelector("[data-site-navigation]");
+
+      const setMenuOpen = (open) => {
+        menuToggle?.setAttribute("aria-expanded", String(open));
+        menuToggle?.setAttribute("aria-label", open ? "إغلاق قائمة الأقسام" : "فتح قائمة الأقسام");
+        siteNavigation?.toggleAttribute("inert", !open);
+        siteNavigation?.classList.toggle("is-open", open);
+      };
+
+      menuToggle?.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        setMenuOpen(!isOpen);
+      });
+
+      document.addEventListener("click", (event) => {
+        if (
+          menuToggle?.getAttribute("aria-expanded") === "true" &&
+          !event.target.closest(".header-menu")
+        ) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") setMenuOpen(false);
+      });
+
+      siteNavigation?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setMenuOpen(false));
       });
     </script>
   </body>
