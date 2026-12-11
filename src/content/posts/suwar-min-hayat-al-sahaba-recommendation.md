@@ -5,6 +5,7 @@ pubDate: 2026-12-11
 section: recommendations
 author: "أصدقاء القراءة"
 book: "صور من حياة الصحابة"
+bookAuthor: "عبد الرحمن رأفت الباشا"
 tags:
   - عبد الرحمن رأفت الباشا
   - الصحابة
