@@ -5,6 +5,7 @@ pubDate: 2026-12-11
 section: recommendations
 author: "أصدقاء القراءة"
 book: "رجال حول الرسول"
+bookAuthor: "خالد محمد خالد"
 tags:
   - خالد محمد خالد
   - الصحابة
