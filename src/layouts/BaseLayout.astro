@@ -146,9 +146,10 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
       });
 
       document.addEventListener("click", (event) => {
+        const target = event.target;
         if (
           menuToggle?.getAttribute("aria-expanded") === "true" &&
-          !event.target.closest(".header-menu")
+          (!(target instanceof Element) || !target.closest(".header-menu"))
         ) {
           setMenuOpen(false);
         }
