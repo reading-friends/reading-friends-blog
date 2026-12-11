@@ -93,11 +93,79 @@ const latestPosts = (await getCollection("posts", ({ data }) => !data.draft))
       rel="noopener noreferrer"
     >شارك مراجعتك</a>
   </section>
+
+  <section class="container social-community" aria-labelledby="social-community-title">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">كن جزءاً من المجتمع</span>
+        <h2 id="social-community-title">انضم إلى مجتمع أصدقاء القراءة</h2>
+        <p>تابعنا وانضم إلى مساحاتنا المختلفة للقراءة والنقاش وتبادل الأفكار.</p>
+      </div>
+    </div>
+    <div class="social-grid">
+      <a class="social-card" href="https://chat.whatsapp.com/BqRrofrY7V79ERmsPu5Cu5?s=sw&p=a&iam=2" target="_blank" rel="noopener noreferrer">
+        <span class="social-name">مجموعة الكتب – واتساب</span>
+        <span>لمشاركة الكتب والترشيحات والمراجعات.</span>
+        <span class="social-link">انضم إلى المجموعة ←</span>
+      </a>
+      <a class="social-card" href="https://chat.whatsapp.com/HAhE5mrTyzE40LdYi8Ag6o?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">
+        <span class="social-name">النقاش والدردشة – واتساب</span>
+        <span>للحوار والتعارف والأحاديث بين الأعضاء.</span>
+        <span class="social-link">انضم إلى المجموعة ←</span>
+      </a>
+      <a class="social-card" href="https://www.facebook.com/share/16XEtXFV2B6/" target="_blank" rel="noopener noreferrer">
+        <span class="social-name">مجموعة فيسبوك</span>
+        <span>للمشاركات والمنشورات والتفاعل مع مجتمعنا.</span>
+        <span class="social-link">زر مجموعة فيسبوك ←</span>
+      </a>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
   .community-submit {
     margin-top: 24px;
+  }
+
+  .social-community {
+    margin-bottom: 76px;
+  }
+
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .social-card {
+    display: flex;
+    min-height: 180px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text-muted);
+    transition: border-color 160ms ease, transform 160ms ease;
+  }
+
+  .social-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+  }
+
+  .social-name {
+    color: var(--text-main);
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .social-link {
+    margin-top: auto;
+    color: var(--primary);
+    font-weight: 700;
   }
 
   .latest-block {
@@ -138,6 +206,7 @@ const latestPosts = (await getCollection("posts", ({ data }) => !data.draft))
   }
 
   @media (max-width: 760px) {
+    .social-grid,
     .latest-grid {
       grid-template-columns: 1fr;
     }
