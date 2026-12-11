@@ -13,6 +13,14 @@ const { title, description, intro, posts } = Astro.props;
 const basePath = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
+const bookCovers: Record<string, string> = {
+  "thani-ithnayn-adham-sharqawi": "covers/thani-ithnayn-adham-sharqawi.svg",
+  "al-yawm-al-nabawi-summary": "covers/al-yawm-al-nabawi-summary.svg",
+  "ar-rahiq-al-makhtum-recommendation": "covers/ar-rahiq-al-makhtum-recommendation.svg",
+  "al-shamail-al-muhammadiyya-recommendation": "covers/al-shamail-al-muhammadiyya-recommendation.svg",
+  "suwar-min-hayat-al-sahaba-recommendation": "covers/suwar-min-hayat-al-sahaba-recommendation.svg",
+  "rijal-hawl-al-rasul-recommendation": "covers/rijal-hawl-al-rasul-recommendation.svg",
+};
 const sectionLabels = {
   reviews: "مراجعة كتاب",
   summaries: "ملخص كتاب",
@@ -66,11 +74,17 @@ const sectionLabels = {
                 ...post.data.tags,
               ].join(" ")}>
                 <a class="book-cover" href={`${basePath}posts/${post.id}/`} aria-label={`اقرأ ${post.data.book ?? post.data.title}`}>
-                  <span class="cover-kicker">أصدقاء القراءة</span>
-                  <span class="cover-rule"></span>
-                  <strong>{post.data.book ?? post.data.title}</strong>
-                  {post.data.bookAuthor && <span class="cover-author">{post.data.bookAuthor}</span>}
-                  <span class="cover-bottom">{sectionLabels[post.data.section]}</span>
+                  {bookCovers[post.id] ? (
+                    <img class="cover-art" src={`${basePath}${bookCovers[post.id]}`} alt={`غلاف توضيحي لكتاب ${post.data.book ?? post.data.title}`} loading="lazy" />
+                  ) : (
+                    <>
+                      <span class="cover-kicker">أصدقاء القراءة</span>
+                      <span class="cover-rule"></span>
+                      <strong>{post.data.book ?? post.data.title}</strong>
+                      {post.data.bookAuthor && <span class="cover-author">{post.data.bookAuthor}</span>}
+                      <span class="cover-bottom">{sectionLabels[post.data.section]}</span>
+                    </>
+                  )}
                 </a>
                 <div class="post-card-body">
                   <div class="post-meta">
@@ -154,6 +168,8 @@ const sectionLabels = {
   .post-card:hover { transform: translateY(-3px); border-color: var(--primary); }
   .post-card[hidden] { display: none; }
   .book-cover { position: relative; display: flex; min-height: 226px; flex-direction: column; align-items: center; justify-content: center; gap: 12px; overflow: hidden; padding: 18px 12px; border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border)); border-radius: 5px 12px 12px 5px; background: linear-gradient(145deg, #0E3B3A, #1E7A72 72%, #164F4B); color: #F4F0E6; text-align: center; box-shadow: 5px 7px 14px rgb(0 0 0 / 16%), inset 5px 0 0 rgb(0 0 0 / 12%); }
+  .book-cover:has(.cover-art) { padding: 0; }
+  .cover-art { display: block; width: 100%; height: 100%; min-height: 226px; object-fit: cover; }
   .book-cover::before { position: absolute; inset: 10px; border: 1px solid rgb(217 164 65 / 48%); content: ""; pointer-events: none; }
   .cover-kicker, .cover-bottom { position: relative; color: #E8D5A8; font-size: .68rem; }
   .cover-rule { position: relative; width: 38px; height: 2px; background: var(--accent); }
@@ -176,5 +192,5 @@ const sectionLabels = {
   .empty-state h3 { margin: 12px 0 4px; color: var(--text-main); }
   .empty-state p { max-width: 520px; margin: 0 0 22px; }
   @media (max-width: 760px) { .posts-grid { grid-template-columns: 1fr; } }
-  @media (max-width: 430px) { .post-card { grid-template-columns: 96px minmax(0, 1fr); gap: 13px; padding: 12px; } .book-cover { min-height: 190px; padding: 12px 8px; } .cover-kicker, .cover-bottom { font-size: .6rem; } .book-cover strong { font-size: .88rem; } .post-card h3 { font-size: 1rem; } }
+  @media (max-width: 430px) { .cover-art { min-height: 190px; } .post-card { grid-template-columns: 96px minmax(0, 1fr); gap: 13px; padding: 12px; } .book-cover { min-height: 190px; padding: 12px 8px; } .cover-kicker, .cover-bottom { font-size: .6rem; } .book-cover strong { font-size: .88rem; } .post-card h3 { font-size: 1rem; } }
 </style>
