@@ -18,6 +18,9 @@
   --footer-bg: linear-gradient(135deg, #0C3534, #1E7A72);
   --footer-text: #F4F0E6;
   --footer-muted: #D5E4DE;
+  --footer-border: rgba(244, 240, 230, .24);
+  --footer-border-hover: rgba(244, 240, 230, .55);
+  --footer-link-hover: rgba(244, 240, 230, .12);
   --radius: 14px;
   font-family: "IBM Plex Sans Arabic", sans-serif;
   font-synthesis: none;
@@ -42,6 +45,9 @@
   --footer-bg: linear-gradient(135deg, #EAE5D8, #F4F0E6);
   --footer-text: #0E3B3A;
   --footer-muted: #4D6B69;
+  --footer-border: #D9D3C3;
+  --footer-border-hover: #1E7A72;
+  --footer-link-hover: #FFFCF5;
 }
 
 * {
