@@ -2,15 +2,16 @@
 
 :root {
   color-scheme: dark;
-  --bg: #101016;
-  --surface: #1D1C27;
-  --surface-alt: #2A2836;
-  --primary: #B69CFF;
-  --on-primary: #211936;
-  --text-main: #F5F2FA;
-  --text-muted: #9995A7;
-  --border: #494454;
-  --header-bg: rgb(16 16 22 / 88%);
+  --bg: #0C3534;
+  --surface: #0E3B3A;
+  --surface-alt: #164F4B;
+  --primary: #1E7A72;
+  --on-primary: #F4F0E6;
+  --accent: #D9A441;
+  --text-main: #F4F0E6;
+  --text-muted: #B9D3CC;
+  --border: #315B56;
+  --header-bg: rgb(12 53 52 / 92%);
   --radius: 14px;
   font-family: "IBM Plex Sans Arabic", sans-serif;
   font-synthesis: none;
@@ -19,15 +20,16 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #F7F5FC;
-  --surface: #FFFFFF;
-  --surface-alt: #EEEAF7;
-  --primary: #8061C9;
-  --on-primary: #FFFFFF;
-  --text-main: #282334;
-  --text-muted: #706B7D;
-  --border: #DED8EB;
-  --header-bg: rgb(247 245 252 / 90%);
+  --bg: #F4F0E6;
+  --surface: #FFFCF5;
+  --surface-alt: #EAE5D8;
+  --primary: #1E7A72;
+  --on-primary: #F4F0E6;
+  --accent: #D9A441;
+  --text-main: #0E3B3A;
+  --text-muted: #4D6B69;
+  --border: #D9D3C3;
+  --header-bg: rgb(244 240 230 / 94%);
 }
 
 * {
@@ -179,8 +181,8 @@ textarea {
 .hero {
   padding-block: clamp(76px, 12vw, 140px);
   background:
-    radial-gradient(ellipse at 82% 15%, color-mix(in srgb, var(--primary) 13%, transparent), transparent 38%),
-    linear-gradient(145deg, var(--bg), var(--surface));
+    radial-gradient(ellipse at 82% 15%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 38%),
+    linear-gradient(135deg, #0C3534, #1E7A72);
 }
 
 .eyebrow {
@@ -201,7 +203,7 @@ textarea {
 }
 
 .hero h1 span {
-  color: var(--primary);
+  color: var(--accent);
 }
 
 .hero-copy {
@@ -288,6 +290,9 @@ textarea {
 }
 
 .section-number {
+  display: inline-block;
+  padding-inline-start: 9px;
+  border-inline-start: 3px solid var(--accent);
   color: var(--primary);
   font-size: 0.82rem;
   font-weight: 700;
@@ -326,7 +331,8 @@ textarea {
 .site-footer {
   padding-block: 26px;
   border-top: 1px solid var(--border);
-  color: var(--text-muted);
+  background: linear-gradient(135deg, #0C3534, #1E7A72);
+  color: #F4F0E6;
   font-size: 0.85rem;
 }
 
