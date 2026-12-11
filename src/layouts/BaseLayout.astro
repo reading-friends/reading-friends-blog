@@ -128,9 +128,43 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 </html>
 
 <style>
-  .footer-inner { align-items: center; }
-  .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
-  .footer-links a { color: #F4F0E6; opacity: .88; text-decoration: underline; text-underline-offset: 4px; }
-  .footer-links a:hover { opacity: 1; }
-  @media (max-width: 760px) { .footer-links { justify-content: flex-start; } }
+  .footer-inner {
+    align-items: center;
+    flex-direction: column;
+    gap: 18px;
+    text-align: center;
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+  }
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 7px 14px;
+    border: 1px solid rgba(244, 240, 230, .24);
+    border-radius: 999px;
+    color: #F4F0E6;
+    opacity: .92;
+    text-decoration: none;
+    transition: background-color .2s ease, border-color .2s ease, opacity .2s ease;
+  }
+  .footer-links a:hover,
+  .footer-links a:focus-visible {
+    border-color: rgba(244, 240, 230, .55);
+    background: rgba(244, 240, 230, .12);
+    opacity: 1;
+  }
+  .footer-inner > span {
+    color: #D5E4DE;
+    font-size: .78rem;
+  }
+  @media (max-width: 560px) {
+    .footer-links { gap: 8px; }
+    .footer-links a { min-height: 36px; padding: 6px 11px; font-size: .8rem; }
+  }
 </style>
