@@ -141,11 +141,11 @@ const latestPosts = (await getCollection("posts", ({ data }) => !data.draft))
 
   .social-card {
     display: flex;
-    min-height: 150px;
+    min-height: 132px;
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
-    padding: 18px;
+    gap: 7px;
+    padding: 16px;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--surface);
@@ -154,20 +154,35 @@ const latestPosts = (await getCollection("posts", ({ data }) => !data.draft))
   }
 
   .social-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-2px);
     border-color: var(--primary);
   }
 
   .social-name {
     color: var(--text-main);
-    font-size: 1rem;
+    font-size: .94rem;
     font-weight: 700;
   }
 
   .social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     margin-top: auto;
+    padding: 5px 11px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
     color: var(--primary);
+    font-size: .8rem;
     font-weight: 700;
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .social-card:hover .social-link,
+  .social-link:focus-visible {
+    border-color: var(--primary);
+    background: var(--bg);
   }
 
   .latest-block {
