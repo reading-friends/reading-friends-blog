@@ -10,12 +10,13 @@ interface Props {
 }
 
 const { title, description, intro, posts } = Astro.props;
+const basePath = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout title={`${title} | أصدقاء القراءة`} description={description}>
   <section class="section-hero">
     <div class="container">
-      <a class="back-link" href="/">← العودة إلى الرئيسية</a>
+      <a class="back-link" href={basePath}>← العودة إلى الرئيسية</a>
       <span class="eyebrow">من أقسام أصدقاء القراءة</span>
       <h1>{title}</h1>
       <p>{intro}</p>
@@ -42,7 +43,7 @@ const { title, description, intro, posts } = Astro.props;
                 </time>
                 {post.data.author && <span>{post.data.author}</span>}
               </div>
-              <h3><a href={`/posts/${post.id}/`}>{post.data.title}</a></h3>
+              <h3><a href={`${basePath}posts/${post.id}/`}>{post.data.title}</a></h3>
               <p>{post.data.description}</p>
               <a class="read-link" href={`/posts/${post.id}/`}>اقرأ المقال ←</a>
             </article>
@@ -53,7 +54,7 @@ const { title, description, intro, posts } = Astro.props;
           <span class="empty-mark" aria-hidden="true">✦</span>
           <h3>لا توجد منشورات بعد</h3>
           <p>ستظهر هنا المشاركات المنشورة في هذا القسم فور إضافتها إلى المدونة.</p>
-          <a class="button button-secondary" href="/">استكشف الأقسام الأخرى</a>
+          <a class="button button-secondary" href={basePath}>استكشف الأقسام الأخرى</a>
         </div>
       )}
     </div>
