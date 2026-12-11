@@ -9,6 +9,7 @@ const sectionNames = {
   recommendations: "اقتراحات القراءة",
 };
 
+const basePath = import.meta.env.BASE_URL;
 const latestPosts = (await getCollection("posts", ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
@@ -42,7 +43,7 @@ const latestPosts = (await getCollection("posts", ({ data }) => !data.draft))
 
       <div class="section-grid">
         {SECTIONS.map((section, index) => (
-          <a class="section-card" href={section.href}>
+          <a class="section-card" href={`${basePath}${section.href.replace(/^\\/+/, "")}`}>
             <span class="section-number">{String(index + 1).padStart(2, "0")}</span>
             <h3>{section.title}</h3>
             <p>{section.description}</p>
@@ -52,39 +53,38 @@ const latestPosts = (await getCollection("posts", ({ data }) => !data.draft))
     </div>
   </section>
 
-  <section class="section-block latest-block">
-    <div class="container">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">من صفحات المدونة</span>
-          <h2>أحدث المشاركات</h2>
-          <p>آخر ما أضافه القراء إلى مكتبة أصدقاء القراءة.</p>
+  {latestPosts.length > 0 && (
+    <section class="section-block latest-block">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">من صفحات المدونة</span>
+            <h2>أحدث المشاركات</h2>
+            <p>آخر ما أضافه القراء إلى مكتبة أصدقاء القراءة.</p>
+          </div>
         </div>
-      </div>
 
-      {latestPosts.length > 0 ? (
         <div class="latest-grid">
           {latestPosts.map((post) => (
             <article class="latest-card">
               <span class="eyebrow">{sectionNames[post.data.section]}</span>
-              <h3><a href={`/posts/${post.id}/`}>{post.data.title}</a></h3>
+              <h3><a href={`${basePath}posts/${post.id}/`}>{post.data.title}</a></h3>
               <p>{post.data.description}</p>
-              <a class="read-link" href={`/posts/${post.id}/`}>اقرأ المقال ←</a>
+              <a class="read-link" href={`${basePath}posts/${post.id}/`}>اقرأ المقال ←</a>
             </article>
           ))}
         </div>
-      ) : (
-        <p class="latest-empty">ستظهر هنا أحدث المقالات فور نشر أول مشاركة.</p>
-      )}
-    </div>
-  </section>
+      </div>
+    </section>
+  )}
 
   <section class="container community" id="community">
     <span class="eyebrow">نقرأ معاً</span>
     <h2>القراءة أجمل حين تصبح حواراً.</h2>
     <p>
-      هنا نلتقي حول الكتب، نتبادل وجهات النظر، ونمنح الأفكار فرصة لتكبر
-      بالنقاش. هذه المدونة بيت رقمي لمجتمع أصدقاء القراءة.
+      أصدقاء القراءة مساحة تجمع محبّي الكتب حول مراجعات صادقة وملخصات مركزة
+      وترشيحات جديدة. نؤمن بأن اختلاف الانطباعات يثري القراءة، وأن النقاش
+      الهادئ يمنح الكتاب حياة أخرى بعد الصفحة الأخيرة.
     </p>
   </section>
 </BaseLayout>
@@ -117,8 +117,7 @@ const latestPosts = (await getCollection("posts", ({ data }) => !data.draft))
     color: var(--primary);
   }
 
-  .latest-card p,
-  .latest-empty {
+  .latest-card p {
     color: var(--text-muted);
   }
 
