@@ -146,21 +146,21 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
     align-items: center;
     min-height: 38px;
     padding: 7px 14px;
-    border: 1px solid rgba(244, 240, 230, .24);
+    border: 1px solid var(--footer-border);
     border-radius: 999px;
-    color: #F4F0E6;
+    color: var(--footer-text);
     opacity: .92;
     text-decoration: none;
     transition: background-color .2s ease, border-color .2s ease, opacity .2s ease;
   }
   .footer-links a:hover,
   .footer-links a:focus-visible {
-    border-color: rgba(244, 240, 230, .55);
-    background: rgba(244, 240, 230, .12);
+    border-color: var(--footer-border-hover);
+    background: var(--footer-link-hover);
     opacity: 1;
   }
   .footer-inner > span {
-    color: #D5E4DE;
+    color: var(--footer-muted);
     font-size: .78rem;
   }
   @media (max-width: 560px) {
