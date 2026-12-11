@@ -10,6 +10,7 @@ const posts = defineCollection({
     section: z.enum(["reviews", "summaries", "recommendations"]),
     author: z.string().optional(),
     book: z.string().optional(),
+    bookAuthor: z.string().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),
