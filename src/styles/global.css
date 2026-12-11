@@ -12,6 +12,9 @@
   --text-muted: #B9D3CC;
   --border: #315B56;
   --header-bg: rgb(12 53 52 / 92%);
+  --hero-start: #0C3534;
+  --hero-end: #1E7A72;
+  --hero-highlight: #D9A441;
   --radius: 14px;
   font-family: "IBM Plex Sans Arabic", sans-serif;
   font-synthesis: none;
@@ -30,6 +33,9 @@
   --text-muted: #4D6B69;
   --border: #D9D3C3;
   --header-bg: rgb(244 240 230 / 94%);
+  --hero-start: #F4F0E6;
+  --hero-end: #EAE5D8;
+  --hero-highlight: #1E7A72;
 }
 
 * {
@@ -182,7 +188,7 @@ textarea {
   padding-block: clamp(76px, 12vw, 140px);
   background:
     radial-gradient(ellipse at 82% 15%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 38%),
-    linear-gradient(135deg, #0C3534, #1E7A72);
+    linear-gradient(135deg, var(--hero-start), var(--hero-end));
 }
 
 .eyebrow {
@@ -203,7 +209,7 @@ textarea {
 }
 
 .hero h1 span {
-  color: var(--accent);
+  color: var(--hero-highlight);
 }
 
 .hero-copy {
