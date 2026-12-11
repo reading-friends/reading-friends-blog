@@ -5,6 +5,7 @@ pubDate: 2026-12-11
 section: recommendations
 author: "أصدقاء القراءة"
 book: "الشمائل المحمدية"
+bookAuthor: "الإمام أبو عيسى محمد بن عيسى الترمذي"
 tags:
   - الإمام الترمذي
   - شمائل النبي
