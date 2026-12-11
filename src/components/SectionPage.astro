@@ -35,25 +35,26 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
         </div>
       </div>
 
+      <form class="post-search" data-post-search-form>
+        <label for="post-search-input">ابحث في مشاركات هذا القسم</label>
+        <div class="search-controls">
+          <input
+            id="post-search-input"
+            type="search"
+            placeholder="اكتب عنوان كتاب أو كلمة..."
+            autocomplete="off"
+            data-post-search
+            aria-describedby="post-search-count"
+          />
+          <button type="submit" class="search-button">بحث</button>
+        </div>
+        <p id="post-search-count" class="search-count" aria-live="polite">
+          يعرض جميع المشاركات ({posts.length})
+        </p>
+      </form>
+
       {posts.length > 0 ? (
         <>
-          <form class="post-search" data-post-search-form>
-            <label for="post-search-input">ابحث في مشاركات هذا القسم</label>
-            <div class="search-controls">
-              <input
-                id="post-search-input"
-                type="search"
-                placeholder="اكتب عنوان كتاب أو كلمة..."
-                autocomplete="off"
-                data-post-search
-                aria-describedby="post-search-count"
-              />
-              <button type="submit" class="search-button">بحث</button>
-            </div>
-            <p id="post-search-count" class="search-count" aria-live="polite">
-              يعرض جميع المشاركات ({posts.length})
-            </p>
-          </form>
           <div class="posts-grid" data-posts-grid>
             {posts.map((post) => (
               <article
