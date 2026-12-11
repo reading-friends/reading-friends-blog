@@ -1,0 +1,14 @@
+---
+import { getCollection } from "astro:content";
+import SectionPage from "../../../components/SectionPage.astro";
+
+const posts = (await getCollection("posts", ({ data }) => !data.draft && data.section === "reviews"))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<SectionPage
+  title="مراجعات الكتب"
+  description="قراءات نقدية وانطباعات صادقة عن الكتب التي تستحق النقاش."
+  intro="مساحة لقراءة الكتب بعين متأملة، ومشاركة الانطباعات والأسئلة ووجهات النظر التي يتركها كل كتاب."
+  posts={posts}
+/>

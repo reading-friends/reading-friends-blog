@@ -1,0 +1,334 @@
+---
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  intro: string;
+  posts: CollectionEntry<"posts">[];
+}
+
+const { title, description, intro, posts } = Astro.props;
+const basePath = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<BaseLayout title={`${title} | أصدقاء القراءة`} description={description}>
+  <section class="section-hero">
+    <div class="container">
+      <a class="back-link" href={basePath}>← العودة إلى الرئيسية</a>
+      <span class="eyebrow">من أقسام أصدقاء القراءة</span>
+      <h1>{title}</h1>
+      <p>{intro}</p>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">مساحة هذا القسم</span>
+          <h2>أحدث المشاركات</h2>
+          <p>{description}</p>
+        </div>
+      </div>
+
+      {posts.length > 0 ? (
+        <>
+          <form class="post-search" data-post-search-form>
+            <label for="post-search-input">ابحث في مشاركات هذا القسم</label>
+            <div class="search-controls">
+              <input
+                id="post-search-input"
+                type="search"
+                placeholder="اكتب عنوان كتاب أو كلمة..."
+                autocomplete="off"
+                data-post-search
+                aria-describedby="post-search-count"
+              />
+              <button type="submit" class="search-button">بحث</button>
+            </div>
+            <p id="post-search-count" class="search-count" aria-live="polite">
+              يعرض جميع المشاركات ({posts.length})
+            </p>
+          </form>
+          <div class="posts-grid" data-posts-grid>
+            {posts.map((post) => (
+              <article
+                class="post-card"
+                data-post-card
+                data-search={[
+                  post.data.title,
+                  post.data.description,
+                  post.data.author ?? "",
+                  post.data.book ?? "",
+                  ...post.data.tags,
+                ].join(" ")}
+              >
+                <div class="post-meta">
+                  <time datetime={post.data.pubDate.toISOString()}>
+                    {post.data.pubDate.toLocaleDateString("ar", { year: "numeric", month: "long", day: "numeric" })}
+                  </time>
+                  {post.data.author && <span>{post.data.author}</span>}
+                </div>
+                <h3><a href={`${basePath}posts/${post.id}/`}>{post.data.title}</a></h3>
+                <p>{post.data.description}</p>
+                <a class="read-link" href={`${basePath}posts/${post.id}/`}>اقرأ المقال ←</a>
+              </article>
+            ))}
+          </div>
+          <p class="search-empty" data-search-empty hidden>
+            لا توجد مشاركات تطابق بحثك. جرّب كلمة أخرى.
+          </p>
+        </>
+      ) : (
+        <div class="empty-state">
+          <span class="empty-mark" aria-hidden="true">✦</span>
+          <h3>لا توجد منشورات بعد</h3>
+          <p>ستظهر هنا المشاركات المنشورة في هذا القسم فور إضافتها إلى المدونة.</p>
+          <a class="button button-secondary" href={basePath}>استكشف الأقسام الأخرى</a>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const searchForm = document.querySelector<HTMLFormElement>("[data-post-search-form]");
+  const searchInput = document.querySelector<HTMLInputElement>("[data-post-search]");
+  const postCards = Array.from(document.querySelectorAll<HTMLElement>("[data-post-card]"));
+  const searchCount = document.querySelector<HTMLElement>("#post-search-count");
+  const searchEmpty = document.querySelector<HTMLElement>("[data-search-empty]");
+
+  const normalizeSearchText = (value: string) =>
+    value
+      .toLocaleLowerCase("ar")
+      .normalize("NFD")
+      .replace(/[\u064B-\u065F\u0670]/g, "")
+      .replace(/[أإآ]/g, "ا")
+      .replace(/ى/g, "ي")
+      .trim();
+
+  searchForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!searchInput) return;
+
+    const query = normalizeSearchText(searchInput.value);
+    let visibleCount = 0;
+
+    for (const card of postCards) {
+      const searchableText = normalizeSearchText(card.dataset.search ?? "");
+      const matches = !query || searchableText.includes(query);
+      card.hidden = !matches;
+      if (matches) visibleCount += 1;
+    }
+
+    if (searchCount) {
+      searchCount.textContent = query
+        ? `نتائج البحث: ${visibleCount} من أصل ${postCards.length}`
+        : `يعرض جميع المشاركات (${postCards.length})`;
+    }
+
+    if (searchEmpty) searchEmpty.hidden = visibleCount > 0;
+  });
+</script>
+
+<style>
+  .section-hero {
+    padding-block: clamp(54px, 9vw, 96px);
+    background:
+      radial-gradient(ellipse at 82% 15%, rgb(182 156 255 / 12%), transparent 38%),
+      linear-gradient(145deg, var(--bg), var(--surface));
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 28px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .back-link:hover,
+  .read-link:hover {
+    color: var(--primary);
+  }
+
+  .section-hero h1 {
+    margin: 12px 0;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.3;
+  }
+
+  .section-hero p {
+    max-width: 680px;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+  }
+
+  .post-search {
+    max-width: 620px;
+    margin-bottom: 24px;
+  }
+
+  .post-search label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-main);
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .search-controls {
+    display: flex;
+    gap: 10px;
+  }
+
+  .post-search input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    outline: none;
+    background: var(--surface);
+    color: var(--text-main);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .post-search input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.8;
+  }
+
+  .post-search input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+  }
+
+  .search-button {
+    min-width: 82px;
+    min-height: 48px;
+    padding: 10px 20px;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    background: var(--primary);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 160ms ease, transform 160ms ease;
+  }
+
+  .search-button:hover {
+    filter: brightness(1.08);
+  }
+
+  .search-button:active {
+    transform: translateY(1px);
+  }
+
+  .search-button:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    outline-offset: 3px;
+  }
+
+  .search-count {
+    margin: 7px 0 0;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .post-card {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .post-card[hidden] {
+    display: none;
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+
+  .post-card h3 {
+    margin: 14px 0 8px;
+    font-size: 1.2rem;
+  }
+
+  .post-card h3 a:hover {
+    color: var(--primary);
+  }
+
+  .post-card p {
+    margin: 0 0 18px;
+    color: var(--text-muted);
+  }
+
+  .read-link {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .search-empty {
+    margin: 18px 0 0;
+    padding: 24px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .search-empty[hidden] {
+    display: none;
+  }
+
+  .empty-state {
+    display: grid;
+    justify-items: center;
+    padding: clamp(32px, 7vw, 64px) 24px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    text-align: center;
+  }
+
+  .empty-mark {
+    color: var(--primary);
+    font-size: 1.8rem;
+  }
+
+  .empty-state h3 {
+    margin: 12px 0 4px;
+    font-size: 1.2rem;
+  }
+
+  .empty-state p {
+    max-width: 520px;
+    margin: 0 0 22px;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 650px) {
+    .posts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

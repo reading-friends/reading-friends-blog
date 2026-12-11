@@ -1,0 +1,139 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts", ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const basePath = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const { Content } = await render(post);
+const sectionNames = {
+  reviews: "مراجعات الكتب",
+  summaries: "ملخصات مركزة",
+  recommendations: "اقتراحات القراءة",
+};
+---
+
+<BaseLayout title={`${post.data.title} | أصدقاء القراءة`} description={post.data.description}>
+  <article class="article container">
+    <a class="back-link" href={`${basePath}sections/${post.data.section}/`}>← {sectionNames[post.data.section]}</a>
+    <header class="article-header">
+      <span class="eyebrow">{sectionNames[post.data.section]}</span>
+      <h1>{post.data.title}</h1>
+      <p class="article-description">{post.data.description}</p>
+      <div class="article-meta">
+        <time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString("ar", { year: "numeric", month: "long", day: "numeric" })}</time>
+        {post.data.author && <span>بقلم {post.data.author}</span>}
+        {post.data.book && <span>الكتاب: {post.data.book}</span>}
+      </div>
+      {post.data.tags.length > 0 && (
+        <ul class="tags" aria-label="وسوم المقال">
+          {post.data.tags.map((tag) => <li>{tag}</li>)}
+        </ul>
+      )}
+    </header>
+    <div class="article-content">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article {
+    max-width: 820px;
+    padding-block: clamp(42px, 8vw, 88px);
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 28px;
+    color: var(--text-muted);
+  }
+
+  .back-link:hover {
+    color: var(--primary);
+  }
+
+  .article-header {
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h1 {
+    margin: 12px 0;
+    font-size: clamp(2rem, 5vw, 3.3rem);
+    line-height: 1.35;
+  }
+
+  .article-description,
+  .article-meta {
+    color: var(--text-muted);
+  }
+
+  .article-description {
+    font-size: 1.08rem;
+  }
+
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: 0.88rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags li {
+    padding: 3px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--primary);
+    font-size: 0.82rem;
+  }
+
+  .article-content {
+    padding-top: 24px;
+    font-size: 1.05rem;
+    line-height: 2;
+  }
+
+  .article-content :global(h2),
+  .article-content :global(h3) {
+    margin-top: 2em;
+    line-height: 1.5;
+  }
+
+  .article-content :global(a) {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .article-content :global(blockquote) {
+    margin-inline: 0;
+    padding: 12px 20px;
+    border-right: 3px solid var(--primary);
+    background: var(--surface);
+    color: var(--text-muted);
+  }
+
+  .article-content :global(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+</style>
